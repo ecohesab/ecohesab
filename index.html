@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EcoHesab — اکوحساب</title>
-<meta name="description" content="اکوحساب: حسابداری، پروژه، فاکتور، انبار و تحلیل اقتصادی؛ آفلاین و رمزنگاری‌شده روی گوشی شما.">
+<meta name="description" content="اکوحساب: حسابداری، پروژه، فاکتور، انبار و تحلیل اقتصادی؛ آفلاین و رمزنگاری‌شده روی گوشی و کامپیوتر شما.">
 <meta name="theme-color" content="#1D4ED8">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +21,8 @@ header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);backgroun
 header.top .wrap{display:flex;align-items:center;gap:10px;height:60px}
 header.top img{width:34px;height:34px;border-radius:10px}
 header.top b{font-size:18px;flex:1}
+.dls{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.dl.alt{background:rgba(255,255,255,.16);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.45)}
 .gh{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--muted);transition:.2s}
 .gh:hover{color:var(--primary);border-color:var(--primary)}
 .gh svg{width:16px;height:16px;fill:currentColor}
@@ -70,7 +72,6 @@ footer{margin:40px 0 24px;text-align:center;color:var(--muted);font-size:13px}
 <body>
 <header class="top"><div class="wrap">
   <img src="logo.png" alt="" onerror="this.style.display='none'"><b>EcoHesab</b>
-  <a class="gh" href="https://github.com/ecohesab/ecohesab" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
 </div></header>
 
 <main class="wrap">
@@ -79,10 +80,14 @@ footer{margin:40px 0 24px;text-align:center;color:var(--muted);font-size:13px}
     <div class="logo"><img src="logo.png" alt="EcoHesab" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'E',style:'font-size:56px;color:#1D4ED8'}))"></div>
     <h1>EcoHesab</h1>
     <div class="fa">اکوحساب · حسابداری و اقتصاد</div>
-    <span class="pill" id="ver">آخرین نسخه</span><span class="pill">Android 8.0+</span>
-    <p class="lead">دفتر حسابداری، پروژه و حضور و غیاب، فاکتور و انبار، تقویم و تحلیل اقتصادی؛ همه آفلاین و رمزنگاری‌شده روی گوشی خودتان.</p>
-    <a class="dl" href="https://github.com/ecohesab/ecohesab/releases/latest/download/EcoHesab.apk"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود APK</a>
+    <span class="pill" id="ver">آخرین نسخه</span><span class="pill">Android 8.0+</span><span class="pill">Windows 7+</span>
+    <p class="lead">دفتر حسابداری، پروژه و حضور و غیاب، فاکتور و انبار، تقویم و تحلیل اقتصادی؛ همه آفلاین و رمزنگاری‌شده روی گوشی و کامپیوتر خودتان.</p>
+    <div class="dls">
+      <a class="dl" id="dl-apk" href="#"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود اندروید</a>
+      <a class="dl alt" id="dl-win" href="#"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود ویندوز</a>
+    </div>
     <div class="meta" id="meta">رایگان · بدون تبلیغ · بدون حساب کاربری</div>
+    <div class="meta" id="meta-win"></div>
   </section>
 
   <h2 class="reveal">امکانات</h2>
@@ -97,44 +102,63 @@ footer{margin:40px 0 24px;text-align:center;color:var(--muted);font-size:13px}
 
   <h2 class="reveal">نصب</h2>
   <ol class="steps reveal">
-    <li>فایل <b>EcoHesab.apk</b> را از دکمه بالا دانلود کنید.</li>
-    <li>فایل را باز کنید و در صورت درخواست، اجازه نصب از این منبع را بدهید.</li>
-    <li>برای آپدیت‌های بعدی نیازی به این صفحه نیست؛ اپ هر سه روز نسخه جدید را بررسی و با تأیید شما نصب می‌کند.</li>
+    <li><b>اندروید:</b> فایل را از دکمه «دانلود اندروید» بگیرید، باز کنید و در صورت درخواست، اجازه نصب از این منبع را بدهید.</li>
+    <li><b>ویندوز:</b> فایل نصب را از دکمه «دانلود ویندوز» بگیرید و مراحل نصب را دنبال کنید.</li>
+    <li>برای آپدیت‌های بعدی نیازی به این صفحه نیست؛ اپ خودش نسخه جدید را بررسی و با تأیید شما نصب می‌کند.</li>
   </ol>
 
   <h2 class="reveal">تغییرات آخرین نسخه</h2>
   <div class="card reveal"><div id="notes">در حال دریافت…</div></div>
 
   <h2 class="reveal" id="support">پشتیبانی</h2>
-  <p class="reveal" style="color:var(--muted);margin-bottom:12px">مشکل یا پیشنهادی دارید؟ از یکی از این دو راه با ما در تماس باشید:</p>
+  <p class="reveal" style="color:var(--muted);margin-bottom:12px">مشکل یا پیشنهادی دارید؟ با ما در تماس باشید:</p>
   <div class="grid">
     <a class="card reveal" href="mailto:ecohesab@gmail.com?subject=EcoHesab"><div class="ico">✉️</div><h3>ایمیل</h3><p dir="ltr" style="text-align:right">ecohesab@gmail.com</p></a>
-    <a class="card reveal" href="https://github.com/ecohesab/ecohesab/issues/new" target="_blank" rel="noopener"><div class="ico">🐞</div><h3>GitHub Issues</h3><p>گزارش مشکل یا پیشنهاد در صفحه GitHub</p></a>
   </div>
 
   <h2 class="reveal">سؤال‌های رایج</h2>
   <div class="reveal">
-    <details><summary>اطلاعات من کجا ذخیره می‌شود؟</summary><p>فقط روی گوشی شما و رمزنگاری‌شده. اکوحساب سرور ندارد و هیچ اطلاعاتی ارسال نمی‌کند.</p></details>
+    <details><summary>اطلاعات من کجا ذخیره می‌شود؟</summary><p>فقط روی گوشی یا کامپیوتر شما و رمزنگاری‌شده. اکوحساب سرور ندارد و هیچ اطلاعاتی ارسال نمی‌کند.</p></details>
     <details><summary>آپدیت امن است؟</summary><p>اپ حجم، هش SHA-256 و امضای فایل جدید را بررسی می‌کند و فقط نسخه‌ای با همان امضا نصب می‌شود.</p></details>
-    <details><summary>اگر گوشی را عوض کنم؟</summary><p>از بخش بکاپ، فایل بکاپ بسازید و روی گوشی جدید با رمز بکاپ بازیابی کنید.</p></details>
+    <details><summary>اگر گوشی یا کامپیوتر را عوض کنم؟</summary><p>از بخش بکاپ، فایل بکاپ بسازید و روی دستگاه جدید با رمز بکاپ بازیابی کنید.</p></details>
   </div>
 </main>
 
-<footer>سازنده: Ilia Baktash · <a href="#support">پشتیبانی</a> · <a href="https://github.com/ecohesab/ecohesab/releases" target="_blank" rel="noopener">همه نسخه‌ها</a></footer>
+<footer>سازنده: Ilia Baktash · <a href="#support">پشتیبانی</a></footer>
 
 <script>
 const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
-fetch('https://api.github.com/repos/ecohesab/ecohesab/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(r => {
-  const v = (r.tag_name || '').replace(/^v/, '');
-  if (v) document.getElementById('ver').textContent = 'نسخه ' + fa(v);
-  const apk = (r.assets || []).find(a => a.name === 'EcoHesab.apk');
-  const date = r.published_at ? new Date(r.published_at).toLocaleDateString('fa-IR') : '';
-  if (apk) document.getElementById('meta').textContent = fa((apk.size / 1048576).toFixed(1)) + ' مگابایت · ' + date + ' · بدون تبلیغ';
-  const body = (r.body || '').split(/\n## English/)[0].replace(/^#.*$/gm, '').trim();
-  document.getElementById('notes').textContent = body || 'توضیحی ثبت نشده است.';
-}).catch(() => { document.getElementById('notes').textContent = 'برای دیدن تغییرات، صفحه نسخه‌ها در GitHub را ببینید.'; });
+// Latest published versions, read on every page load (always the newest release of each platform).
+const API = 'https://api.github.com/repos/ecohesab/ecohesab/releases?per_page=50';
+const DL = 'https://github.com/ecohesab/ecohesab/releases';
+const mb = b => fa((b / 1048576).toFixed(1)) + ' مگابایت';
+const day = d => d ? new Date(d).toLocaleDateString('fa-IR') : '';
+const verOf = t => ((t || '').match(/\d+(\.\d+)+/) || [''])[0];
+const apkBtn = document.getElementById('dl-apk'), winBtn = document.getElementById('dl-win');
+apkBtn.href = DL + '/latest/download/EcoHesab.apk';
+winBtn.href = DL + '/latest';
+fetch(API).then(r => r.ok ? r.json() : Promise.reject()).then(list => {
+  const rel = (list || []).filter(r => !r.draft && !r.prerelease);
+  const isWin = r => /^windows-/i.test(r.tag_name || '');
+  const android = rel.find(r => !isWin(r) && (r.assets || []).some(a => a.name === 'EcoHesab.apk'));
+  const win = rel.find(r => isWin(r) && (r.assets || []).some(a => /^EcoHesab-Setup.*\.exe$/i.test(a.name)));
+  if (android) {
+    const apk = android.assets.find(a => a.name === 'EcoHesab.apk');
+    apkBtn.href = apk.browser_download_url;
+    const v = verOf(android.tag_name);
+    if (v) document.getElementById('ver').textContent = 'نسخه ' + fa(v);
+    document.getElementById('meta').textContent = 'اندروید: ' + mb(apk.size) + ' · ' + day(android.published_at) + ' · بدون تبلیغ';
+    const body = (android.body || '').split(/\n## English/)[0].replace(/^#.*$/gm, '').trim();
+    document.getElementById('notes').textContent = body || 'توضیحی ثبت نشده است.';
+  } else document.getElementById('notes').textContent = 'توضیحی ثبت نشده است.';
+  if (win) {
+    const exe = win.assets.find(a => /^EcoHesab-Setup.*\.exe$/i.test(a.name));
+    winBtn.href = exe.browser_download_url;
+    document.getElementById('meta-win').textContent = 'ویندوز: نسخه ' + fa(verOf(win.tag_name)) + ' · ' + mb(exe.size) + ' · ' + day(win.published_at);
+  }
+}).catch(() => { document.getElementById('notes').textContent = 'اطلاعات نسخه‌ها در دسترس نیست.'; });
 </script>
 </body>
 </html>
