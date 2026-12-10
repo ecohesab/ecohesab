@@ -81,12 +81,12 @@ footer{margin:40px 0 24px;text-align:center;color:var(--muted);font-size:13px}
     <h1>EcoHesab</h1>
     <div class="fa">اکوحساب · حسابداری و اقتصاد</div>
     <span class="pill" id="ver">آخرین نسخه</span><span class="pill">Android 8.0+</span><span class="pill">Windows 7+</span>
-    <p class="lead">دفتر حسابداری، پروژه و حضور و غیاب، فاکتور و انبار، تقویم و تحلیل اقتصادی؛ همه آفلاین و رمزنگاری‌شده روی گوشی و کامپیوتر خودتان.</p>
+    <p class="lead">یک نرم‌افزار جامع برای کل کسب‌وکار: دفتر حسابداری، پروژه و حضور و غیاب پرسنل، فاکتور و انبار، تقویم و تحلیل اقتصادی. همه اطلاعات با رمزنگاری نظامی AES-256 فقط روی دستگاه خودتان می‌ماند؛ نه سروری، نه ارسال داده، نه نشتی.</p>
     <div class="dls">
       <a class="dl" id="dl-apk" href="#"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود اندروید</a>
       <a class="dl alt" id="dl-win" href="#"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود ویندوز</a>
     </div>
-    <div class="meta" id="meta">رایگان · بدون تبلیغ · بدون حساب کاربری</div>
+    <div class="meta" id="meta">رمزنگاری کامل · آفلاین · بدون سرور و بدون حساب کاربری</div>
     <div class="meta" id="meta-win"></div>
   </section>
 
@@ -98,6 +98,9 @@ footer{margin:40px 0 24px;text-align:center;color:var(--muted);font-size:13px}
     <div class="card reveal"><div class="ico">📈</div><h3>تحلیل اقتصادی</h3><p>تورم، ارزش واقعی، نقطه سر به سر، پیش‌بینی و قیمت پیشنهادی.</p></div>
     <div class="card reveal"><div class="ico">👥</div><h3>مدیران و کارمندان</h3><p>دسترسی‌های جدا با بسته‌های امضاشده و رمزنگاری‌شده.</p></div>
     <div class="card reveal"><div class="ico">🔐</div><h3>بکاپ امن</h3><p>بکاپ خودکار، سال‌های مالی و رمزنگاری RSA + AES-256.</p></div>
+    <div class="card reveal"><div class="ico">🛡️</div><h3>امنیت چندلایه</h3><p>رمزنگاری کامل داده‌ها روی دستگاه، قفل ورود، امضای دیجیتال آپدیت‌ها و بررسی هش؛ اطلاعات شما هرگز از دستگاه خارج نمی‌شود.</p></div>
+    <div class="card reveal"><div class="ico">🧩</div><h3>جامع و یکپارچه</h3><p>حسابداری، پروژه، پرسنل، فاکتور، انبار و گزارش‌ها در یک برنامه؛ اندروید و ویندوز با بکاپ مشترک.</p></div>
+    <div class="card reveal"><div class="ico">🖨️</div><h3>گزارش حرفه‌ای</h3><p>گزارش جامع پروژه، چاپ A1 تا A6 و فیش ۸۰ میلی‌متری، خروجی PDF و اکسل.</p></div>
   </div>
 
   <h2 class="reveal">نصب</h2>
@@ -149,7 +152,7 @@ fetch(API).then(r => r.ok ? r.json() : Promise.reject()).then(list => {
     apkBtn.href = apk.browser_download_url;
     const v = verOf(android.tag_name);
     if (v) document.getElementById('ver').textContent = 'نسخه ' + fa(v);
-    document.getElementById('meta').textContent = 'اندروید: ' + mb(apk.size) + ' · ' + day(android.published_at) + ' · بدون تبلیغ';
+    document.getElementById('meta').textContent = 'اندروید: ' + mb(apk.size) + ' · ' + day(android.published_at) + ' · رمزنگاری‌شده';
     const body = (android.body || '').split(/\n## English/)[0].replace(/^#.*$/gm, '').trim();
     document.getElementById('notes').textContent = body || 'توضیحی ثبت نشده است.';
   } else document.getElementById('notes').textContent = 'توضیحی ثبت نشده است.';
