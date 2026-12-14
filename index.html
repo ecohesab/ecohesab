@@ -80,7 +80,7 @@ footer{margin:40px 0 24px;text-align:center;color:var(--muted);font-size:13px}
     <div class="logo"><img src="logo.png" alt="EcoHesab" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'E',style:'font-size:56px;color:#1D4ED8'}))"></div>
     <h1>EcoHesab</h1>
     <div class="fa">اکوحساب · حسابداری و اقتصاد</div>
-    <span class="pill" id="ver">آخرین نسخه</span><span class="pill">Android 8.0+</span><span class="pill">Windows 7+</span>
+    <span class="pill" id="ver">آخرین نسخه</span><span class="pill">Android 8.0+</span><span class="pill">Windows 7+</span><a class="pill" href="#staff" style="color:inherit;text-decoration:none">نسخهٔ کارمندان</a>
     <p class="lead">یک نرم‌افزار جامع برای کل کسب‌وکار: دفتر حسابداری، پروژه و حضور و غیاب پرسنل، فاکتور و انبار، تقویم و تحلیل اقتصادی. همه اطلاعات با رمزنگاری نظامی AES-256 فقط روی دستگاه خودتان می‌ماند؛ نه سروری، نه ارسال داده، نه نشتی.</p>
     <div class="dls">
       <a class="dl" id="dl-apk" href="#"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود اندروید</a>
@@ -103,10 +103,21 @@ footer{margin:40px 0 24px;text-align:center;color:var(--muted);font-size:13px}
     <div class="card reveal"><div class="ico">🖨️</div><h3>گزارش حرفه‌ای</h3><p>گزارش جامع پروژه، چاپ A1 تا A6 و فیش ۸۰ میلی‌متری، خروجی PDF و اکسل.</p></div>
   </div>
 
+  <h2 class="reveal" id="staff">اکوحساب کارمندان</h2>
+  <div class="card reveal" style="text-align:center">
+    <p style="color:var(--muted);margin-bottom:14px">نسخهٔ مخصوص کارمندان شرکت: فقط وقتی به شبکه (مودم) شرکت وصل است کار می‌کند و با نام کاربری و رمزی که مدیر می‌سازد وارد می‌شود. اطلاعات شرکت داخل شرکت می‌ماند.</p>
+    <div class="dls">
+      <a class="dl" id="dl-staff-apk" href="#"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>کارمندان اندروید</a>
+      <a class="dl alt" id="dl-staff-win" href="#"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>کارمندان ویندوز</a>
+    </div>
+    <div class="meta" id="meta-staff"></div>
+  </div>
+
   <h2 class="reveal">نصب</h2>
   <ol class="steps reveal">
     <li><b>اندروید:</b> فایل را از دکمه «دانلود اندروید» بگیرید، باز کنید و در صورت درخواست، اجازه نصب از این منبع را بدهید.</li>
     <li><b>ویندوز:</b> فایل نصب را از دکمه «دانلود ویندوز» بگیرید و مراحل نصب را دنبال کنید.</li>
+    <li><b>کارمندان:</b> مدیر ابتدا در اپ خودش بخش «کاربران» را راه‌اندازی می‌کند؛ کارمند نسخهٔ کارمندان را نصب و با اطلاعاتی که مدیر می‌دهد وارد می‌شود.</li>
     <li>برای آپدیت‌های بعدی نیازی به این صفحه نیست؛ اپ خودش نسخه جدید را بررسی و با تأیید شما نصب می‌کند.</li>
   </ol>
 
@@ -142,6 +153,10 @@ const verOf = t => ((t || '').match(/\d+(\.\d+)+/) || [''])[0];
 const apkBtn = document.getElementById('dl-apk'), winBtn = document.getElementById('dl-win');
 apkBtn.href = DL + '/latest/download/EcoHesab.apk';
 winBtn.href = DL + '/latest';
+const staffApk = document.getElementById('dl-staff-apk'), staffWin = document.getElementById('dl-staff-win');
+staffApk.href = DL + '/download/staff-android/EcoHesab-Staff.apk';
+staffWin.href = DL + '/download/staff-windows/EcoHesab-Employee-Setup.exe';
+const soon = a => { a.removeAttribute('href'); a.style.opacity = '.5'; a.style.pointerEvents = 'none'; a.lastChild.textContent += ' (به‌زودی)'; };
 fetch(API).then(r => r.ok ? r.json() : Promise.reject()).then(list => {
   const rel = (list || []).filter(r => !r.draft && !r.prerelease);
   const isWin = r => /^windows-/i.test(r.tag_name || '');
@@ -161,6 +176,12 @@ fetch(API).then(r => r.ok ? r.json() : Promise.reject()).then(list => {
     winBtn.href = exe.browser_download_url;
     document.getElementById('meta-win').textContent = 'ویندوز: نسخه ' + fa(verOf(win.tag_name)) + ' · ' + mb(exe.size) + ' · ' + day(win.published_at);
   }
+  const staffInfo = [];
+  const sa = rel.find(r => r.tag_name === 'staff-android'), sw = rel.find(r => r.tag_name === 'staff-windows');
+  const saF = sa && sa.assets.find(a => /\.apk$/i.test(a.name)), swF = sw && sw.assets.find(a => /\.exe$/i.test(a.name));
+  if (saF) { staffApk.href = saF.browser_download_url; staffInfo.push('اندروید ' + fa(verOf(sa.name)) + ' · ' + mb(saF.size)); } else soon(staffApk);
+  if (swF) { staffWin.href = swF.browser_download_url; staffInfo.push('ویندوز ' + fa(verOf(sw.name)) + ' · ' + mb(swF.size)); } else soon(staffWin);
+  document.getElementById('meta-staff').textContent = staffInfo.join(' — ');
 }).catch(() => { document.getElementById('notes').textContent = 'اطلاعات نسخه‌ها در دسترس نیست.'; });
 </script>
 </body>
