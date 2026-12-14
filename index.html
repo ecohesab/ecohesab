@@ -83,8 +83,8 @@ footer{margin:40px 0 24px;text-align:center;color:var(--muted);font-size:13px}
     <span class="pill" id="ver">آخرین نسخه</span><span class="pill">Android 8.0+</span><span class="pill">Windows 7+</span><a class="pill" href="#staff" style="color:inherit;text-decoration:none">نسخهٔ کارمندان</a>
     <p class="lead">یک نرم‌افزار جامع برای کل کسب‌وکار: دفتر حسابداری، پروژه و حضور و غیاب پرسنل، فاکتور و انبار، تقویم و تحلیل اقتصادی. همه اطلاعات با رمزنگاری نظامی AES-256 فقط روی دستگاه خودتان می‌ماند؛ نه سروری، نه ارسال داده، نه نشتی.</p>
     <div class="dls">
-      <a class="dl" id="dl-apk" href="#"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود اندروید</a>
-      <a class="dl alt" id="dl-win" href="#"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود ویندوز</a>
+      <a class="dl" id="dl-apk" href="#" role="button"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود اندروید</a>
+      <a class="dl alt" id="dl-win" href="#" role="button"><svg viewBox="0 0 24 24"><path d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 20v-2h14v2H5z"/></svg>دانلود ویندوز</a>
     </div>
     <div class="meta" id="meta">رمزنگاری کامل · آفلاین · بدون سرور و بدون حساب کاربری</div>
     <div class="meta" id="meta-win"></div>
@@ -151,12 +151,13 @@ const mb = b => fa((b / 1048576).toFixed(1)) + ' مگابایت';
 const day = d => d ? new Date(d).toLocaleDateString('fa-IR') : '';
 const verOf = t => ((t || '').match(/\d+(\.\d+)+/) || [''])[0];
 const apkBtn = document.getElementById('dl-apk'), winBtn = document.getElementById('dl-win');
-apkBtn.href = DL + '/latest/download/EcoHesab.apk';
-winBtn.href = DL + '/latest';
+apkBtn.dataset.u = DL + '/latest/download/EcoHesab.apk';
+winBtn.dataset.u = DL + '/latest/download/EcoHesab-Setup.exe';
 const staffApk = document.getElementById('dl-staff-apk'), staffWin = document.getElementById('dl-staff-win');
-staffApk.href = DL + '/download/staff-android/EcoHesab-Staff.apk';
-staffWin.href = DL + '/download/staff-windows/EcoHesab-Employee-Setup.exe';
-const soon = a => { a.removeAttribute('href'); a.style.opacity = '.5'; a.style.pointerEvents = 'none'; a.lastChild.textContent += ' (به‌زودی)'; };
+staffApk.dataset.u = DL + '/download/staff-android/EcoHesab-Staff.apk';
+staffWin.dataset.u = DL + '/download/staff-windows/EcoHesab-Employee-Setup.exe';
+document.querySelectorAll('a.dl').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (a.dataset.u) location.href = a.dataset.u; }));
+const soon = a => { a.dataset.u = ''; a.style.opacity = '.5'; a.style.pointerEvents = 'none'; a.lastChild.textContent += ' (به‌زودی)'; };
 fetch(API).then(r => r.ok ? r.json() : Promise.reject()).then(list => {
   const rel = (list || []).filter(r => !r.draft && !r.prerelease);
   const isWin = r => /^windows-/i.test(r.tag_name || '');
@@ -164,7 +165,7 @@ fetch(API).then(r => r.ok ? r.json() : Promise.reject()).then(list => {
   const win = rel.find(r => isWin(r) && (r.assets || []).some(a => /^EcoHesab-Setup.*\.exe$/i.test(a.name)));
   if (android) {
     const apk = android.assets.find(a => a.name === 'EcoHesab.apk');
-    apkBtn.href = apk.browser_download_url;
+    apkBtn.dataset.u = apk.browser_download_url;
     const v = verOf(android.tag_name);
     if (v) document.getElementById('ver').textContent = 'نسخه ' + fa(v);
     document.getElementById('meta').textContent = 'اندروید: ' + mb(apk.size) + ' · ' + day(android.published_at) + ' · رمزنگاری‌شده';
@@ -173,14 +174,14 @@ fetch(API).then(r => r.ok ? r.json() : Promise.reject()).then(list => {
   } else document.getElementById('notes').textContent = 'توضیحی ثبت نشده است.';
   if (win) {
     const exe = win.assets.find(a => /^EcoHesab-Setup.*\.exe$/i.test(a.name));
-    winBtn.href = exe.browser_download_url;
+    winBtn.dataset.u = exe.browser_download_url;
     document.getElementById('meta-win').textContent = 'ویندوز: نسخه ' + fa(verOf(win.tag_name)) + ' · ' + mb(exe.size) + ' · ' + day(win.published_at);
   }
   const staffInfo = [];
   const sa = rel.find(r => r.tag_name === 'staff-android'), sw = rel.find(r => r.tag_name === 'staff-windows');
   const saF = sa && sa.assets.find(a => /\.apk$/i.test(a.name)), swF = sw && sw.assets.find(a => /\.exe$/i.test(a.name));
-  if (saF) { staffApk.href = saF.browser_download_url; staffInfo.push('اندروید ' + fa(verOf(sa.name)) + ' · ' + mb(saF.size)); } else soon(staffApk);
-  if (swF) { staffWin.href = swF.browser_download_url; staffInfo.push('ویندوز ' + fa(verOf(sw.name)) + ' · ' + mb(swF.size)); } else soon(staffWin);
+  if (saF) { staffApk.dataset.u = saF.browser_download_url; staffInfo.push('اندروید ' + fa(verOf(sa.name)) + ' · ' + mb(saF.size)); } else soon(staffApk);
+  if (swF) { staffWin.dataset.u = swF.browser_download_url; staffInfo.push('ویندوز ' + fa(verOf(sw.name)) + ' · ' + mb(swF.size)); } else soon(staffWin);
   document.getElementById('meta-staff').textContent = staffInfo.join(' — ');
 }).catch(() => { document.getElementById('notes').textContent = 'اطلاعات نسخه‌ها در دسترس نیست.'; });
 </script>
